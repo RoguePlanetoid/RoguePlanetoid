@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en" class="h-100">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=yes">
+        <meta name="description" content="RoguePlanetoid"/>
+        <!-- Twitter -->
+        <meta name="twitter:card" content="summary_large_image"/>
+        <meta name="twitter:site" content="@rogueplanetoid"/>
+        <meta name="twitter:creator" content="@rogueplanetoid"/>
+        <meta name="twitter:title" content="RoguePlanetoid"/>
+        <meta name="twitter:description" content="Posts, Articles and Podcast"/>
+        <meta name="twitter:image" content="https://www.rogueplanetoid.com/images/card.png"/>
+        <meta name="twitter:image:alt" content="Posts, Articles and Podcast"/>
+        <!-- /Twitter -->
+        <!-- Open Graph -->
+        <meta property="og:type" content="website"/>
+        <meta property="og:title" content="RoguePlanetoid"/>
+        <meta property="og:site_name" content="RoguePlanetoid">
+        <meta property="og:description" content="Posts, Articles and Podcast"/>
+        <meta property="og:image" content="https://www.rogueplanetoid.com/images/card.png"/>
+        <meta property="og:image:width" content="1280"/>
+        <meta property="og:image:height" content="630"/>
+        <!-- /Open Graph -->
+        <link rel="icon" href="../../favicon.ico"/>
+        <link href="../../css/style.css?v=2.0.0" rel="stylesheet">
+        <link href="../../bootstrap/css/bootstrap.min.css" rel="stylesheet">
+        <title>RoguePlanetoid - Articles - .NET Conf 2026 - Sessions</title>
+        <!-- Google tag (gtag.js) -->
+        <script async src="https://www.googletagmanager.com/gtag/js?id=G-8038JPY7YN"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-8038JPY7YN');
+        </script>
+    </head>
+    <body class="d-flex flex-column h-100">
+        <!-- Main -->
+        <main>       
+            <!-- Navigation -->	
+            <nav class="navbar top navbar-light navbar-expand-md bg-brand">
+                <div class="container-fluid">
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#rogueplanetoid-navbar" aria-controls="rogueplanetoid-navbar" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <a class="navbar-brand" href="../../">
+                        <img src="../../images/header.svg" alt="RoguePlanetoid" height="50px">
+                    </a>
+                    <div id="rogueplanetoid-navbar" class="collapse navbar-collapse">
+                        <ul class="navbar-nav">
+                            <li class="nav-item">
+                                <a class="nav-link text-articles" href="../../">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-articles" href="../../posts">Posts</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-articles" href="../../articles">Articles</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link btn btn-articles active" href="../dot-net-conf-2026-sessions">.NET Conf 2026 - Sessions</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link text-articles" href="../../podcast">Podcast</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <a href="https://www.comentsys.com" target="_blank">
+                        <img src="../../images/comentsys.svg" alt="Comentsys" height="50px">
+                    </a>
+                </div>
+            </nav>
+            <!-- /Navigation -->     
+            <!-- Section -->               
+            <section class="text-center text-black container">
+                <!-- Article -->
+                <div class="text-start">
+                    <article class="blog-post">
+                        <h2 class="blog-post-title mb-1">.NET Conf 2026 - Sessions</h2>
+                        <p class="blog-post-meta">1st December 2026</p>                
+                        <img src="../assets/dot-net-conf-2026.png" class="img-fluid" alt=".NET Conf 2026 - Sessions"/>
+                        <h3>What's new in C# - Mads Torgersen & Dustin Campbell</h3>
+                        <p>
+                            .NET 11 introduces C# 15 which adds new features including Union Types, which has been discussed for many years, which is a
+                            way to model a specific and closed set of possible types without needing to share an inheritance hierarchy. An example of
+                            this could be a set of types including Dog, Cat, Bird and Shark but to only include Pets, where before the easiest way to
+                            deal with them would be through an object but this provides no type-safety and would allow unwanted types such as Shark to
+                            slip into the collections of Pets. Thanks to the new union declaration it is possible to create a Pet union that only
+                            consists of Dog, Cat and Bird and once this union exists those case types can be implicitly converted to the union type
+                            while types that are not part of the union will be rejected by the compiler, moving what would be runtime concerns into
+                            compile-time validation.
+                        </p>
+                        <p>
+                            C# 15 with unions benefit from exhaustive pattern matching when switching over a Pet the compiler knows the complete set of
+                            valid cases and because the union has the complete set of these any switch expression can be verified as exhaustive as the
+                            compiler now understands the finite set of possibilities. If a union case allows null, then exhaustive checking becomes
+                            important where a compiler can immediately identify if null is an unhandled case and will warn developers until this is
+                            handled by reporting the problem and guiding developers towards the missing cases. Unions are fully-fledged types where
+                            generic parameters and helper members can be defined inside the union itself and allows more functionality to live
+                            alongside the data model, but it is not possible to add arbitrary state beyond what the union can represent which helps
+                            keep the model clear and predictable.
+                        </p>
+                        <p>
+                            C# 15 introduces closed classes, a common problem with inheritance-based designs is that an abstract base type may only
+                            have a handful of known derived classes but because the hierarchy is public then external consumers can introduce new
+                            subclasses and that uncertainty prevents the compiler from guaranteeing exhaustiveness when doing pattern matching, as it
+                            will assume that additional subclasses could exist elsewhere. The solution is the new closed keyword which will change the
+                            nature of the hierarchy by preventing inheritance outside the declaring assembly and once the hierarchy is closed the
+                            compiler can then be sure of the complete set of derived types and any exhaustiveness warnings disappear as the compiler
+                            can prove that no unexpected subclasses can exist within an assembly.
+                        </p>
+                        <p>
+                            C# 15 also has refinements to collection expressions where there was not a straightforward way to pass constructor
+                            arguments when creating collections that require additional configuration, but now developers can use the new with syntax
+                            inside collection expressions to specify constructer arguments such as comparers while still benefitting from the concise
+                            collection-expression syntax. C# 15 also now features labelled break and continue, when using nested loops where an inner
+                            condition must affect an outer loop where traditionally developers would have introduced temporary variables or checks, but
+                            allow developers can specifically target the outer loop with labelled jumps and bypass any intermediate levels of nesting
+                            removing the need for temporary state tracking variables.
+                        </p>
+                        <h3>Modern Web Development with ASP.NET Core & Blazor in.NET 11 - Daniel Roth</h3>
+                        <p>
+                            Choosing a web platform is a long term investment as you need to choose a platform you can trust and ASP.NET Core & Blazor
+                            is a platform you can trust to perform with proven performance at scale, trust to protect with built-in protections as
+                            threats evolve and tryst to deliver with frameworks and tools that work together thanks to .NET 11 which enables fasters
+                            apps, with stronger protections for more productive teams. .NET is trusted at Microsoft scale and is used across platforms
+                            including Copilot, teams, Bing, Azure and Xbox for real production workloads which handle billions of requests and
+                            millions of users every day. MSN feeds are powered by .NET which serves billions of monthly page views and has continued
+                            investment and measurable gains, and your own services can gain from runtime improvements and optimisations.
+                        </p>
+                        <p>
+                            ASP.NET Core performance in .NET 11 has been improved including smarter execution with JIT optimisations and reduced
+                            allocation pressure, an async foundation with runtime async in framework libraries with application opt-in and faster data
+                            processing for JSON, UTF-8, strings, spans or regex. .NET 11 also delivers more efficient networking with earlier HTTP/3
+                            processing plus cheaper bad-request paths, lower-cost diagnostics with tracing, metrics, logging and async profiling.
+                            Finally, .NET 11 delivers more efficient Blazor applications for smaller web assembly downloads including WASM trimming,
+                            static SSR caching and pausable circuits with many gains arriving by upgrading and new capabilities that help you optimise
+                            further. One improvement in Kestrel is reducing the overhead of rejecting bad requests to leave more capacity, .NET 11 will
+                            return an error result and return response from pre-allocated fragments with 30% improvement in bad request responses.
+                        </p>
+                        <p>
+                            Microsoft keep improving protections applications rely on and ASP.NET Core security in .NET 11 has been improved with
+                            stronger defaults and defence in depth to complement your application's security design or configuration. including safer
+                            request defaults plus automatic cross-site request forgery protection, consistent authorisation in MVC, SignalR and Blazor
+                            metadata. .NET 11 also provides better content security policy compatibility in Blazor templates or components,
+                            authorisation status current in SignalR and Blazor Server refresh along with strong transport protection supporting TLS
+                            channel binding and hardened request handling with HTTP 2/3 timeout and rate-limit fixes. Automatic CSFR protection ensures
+                            requests come from your app and allows token work to be skipped with a modern header-based approach allowed four times more
+                            forms requests per second. Authentication for long-lived connections have been improved so can reauthenticate an existing
+                            connection in SignalR to keep authentication state current by enabling authentication refresh.
+                        </p>
+                        <p>
+                            Productivity to help build applications has been improved across the web stack in .NET 11 including Web APIs for minimal
+                            APIs which supports typed contracts and built-in validation plus web UI for Blazor components, server-rendered pages and
+                            JavaScript front ends along with tooling and AI with Razor, hot reload and AI assisted coding which helps to iterate
+                            faster. Smaller teams can be more productive or can build on the eco-system from companies like Infragistics and Syncfusion
+                            who have provided a selection of Blazor components available for free plus contributing to Blazor itself with analysers to
+                            catch common coding mistakes plus framework fixes, tooling and testing which benefit all Blazor developers regardless of
+                            components being used.
+                        </p>
+                        <p>
+                            Productivity improvements include support for C# union where can have a clear model becoming a clear contract so can have
+                            API return different types and can correctly serialise different cases with OpenAPI 3.2.0 schema declaring both possible
+                            cases. Async validation from API to UI for Minimal APIs or Blazor forms which await real business checks and can reuse the
+                            same rules with reusable attributes or object-level validation. Improvements also include list virtualisation for built-in
+                            list behaviour without custom scrolling infrastructure with support for variable-height items to expand details or let rows
+                            grow with their content, anchor modes to follow the start, end, both or neither edge of the list along with jump to roe and
+                            position stability to keep visible context as items change around it. Razor workflow improvements to help you stay in flow
+                            with Razor when authoring with more C# code actions to generate code, implement types or add component files and iteration
+                            improvements include cross-language rename across C# types or Razor components plus improved Hot Reload along with being
+                            able to stay consistent with formatting controls such as HTML attribute indentation and remove, sort or fade unused C#
+                            using directives.
+                        </p>
+                        <p>
+                            Productivity improvements also include Microsoft Entra AI support where can add Entra ID to an existing Blazor Web App to
+                            scaffold authentication with Visual Studio using guided authentication tooling or the command line with dotnet scaffold
+                            with an equivalent CLI workflow. You can bring .NET expertise to your coding agent such as GitHub Copilot collaboration
+                            with ASP.NET Core plugin for APIs, middleware, authentication or SignalR support along with Blazor plugin for components,
+                            forms, rendering or interop and .NET plugin for general .NET skills. Connected development with Blazor and Aspire
+                            improvements mean less plumbing and more capable apps with Aspire integration can build or debug together with dashboard,
+                            telemetry, configuration, service discovery or WebAssembly debugging plus Blazor Gateway allows you to host consistently
+                            between development or production along with optimise static assets, API proxying plus config or telemetry along with
+                            background Web Workers to keep UI responsive by doing compute-intensive work off the UI thread and keep interacting with
+                            the user.
+                        </p>
+                        <h3>What's new in.NET MAUI in .NET 11 - Gerald Versluis</h3>
+                        <p>
+                            .NET 11 brings new cool things to .NET MAUI, PR velocity has increased with Copilot where merged PRs grew four times in a
+                            year and 80% are now Copilot-authored. Partners are building the framework with Microsoft such as Syncfusion to fix issues
+                            and shipping features as well as an open-source toolkit along with Uno Platform who helped deliver Android support and
+                            co-maintain SkiaSharp plus recently Microsoft has partnered with Avalonia to build the backend that takes .NET MAUI to even
+                            more platforms with Linux and WebAssembly which has been in preview and is now an option in the .NET MAUI project
+                            templates. Community contributors help with pull requests, issues and review that make .NET MAUI better for everyone plus
+                            component vendors help .NET developers ship polished apps quicker. .NET MAUI brings the biggest change to.NET MAUI with
+                            CoreCLR which is a change you won't see but will feel with switch from Mono so all the platforms .NET MAUI supports will
+                            now run on CoreCLR, for an example app package size on startup shows savings as well as tooling improvements and any .NET
+                            improvements will now be in .NET MAUI with .NET 11. 
+                        </p>
+                        <p>
+                            XAML improvements where XAML has been around for twenty years from Windows Presentation Foundation or WPF
+                            and in .NET MAUI are doing things like XAML source generation where every XAML file now compiles to C# at build time which
+                            results in faster builds and faster runtime with no XAML parsing at runtime and debug behaves like release so will have no
+                            surprises plus any errors appear at build time not when the page first loads. .NET MAUI also delivers less XAML ceremony
+                            where don't need xmlns boilerplate on every page you can do this once per assembly and C# expressions in XAML are
+                            supported where inline C# replaces most value converters such as inverse bool inverter can be replaced with a simple C#
+                            expression, or can even do string interpolation, simple maths or even click handlers.
+                        </p>
+                        <p>
+                            .NET MAUI has new features and bug fixes thanks to AI and Copilot have been able to do this including long press gesture
+                            with new recogniser for press-and-hold actions, tab and toolbar badges with badge text on tabs and toolbar items, plus
+                            support for passkeys with Face ID, Windows Hello and Android biometrics along with Material 3. .NET MAUI also features
+                            enhancements to Maps with pin clustering, custom pin images and JSON styles, animation control where can cancel one
+                            animation at a time, box view gradients where fill accepts any brush including gradients plus C# UI template, system bar
+                            colours where status and nav bars match your app and themed splash screens with separate images for light and dark mode.
+                        </p>
+                        <p>
+                            .NET MAUI with Material 3 provides one build property in csproj to modernise your Android controls which is native for the
+                            current Android versions and all handlers a public so can have custom handlers if needed. Maps look better in .NET MAUI
+                            where can have hundreds of pins but still have one readable map plus can have clustering and can control how clustering is
+                            labelled and combined plus just can set an image source to support custom pins. Badges on tabs and toolbar items mean can
+                            have counts and status dots with one property where can set colour and bindings. Passkeys using Face Id, Windows Hello and
+                            Android allow you to generate and validate them from your application.
+                        </p>
+                        <p>
+                            .NET MAUI allows the.NET CLI to now run your app on devices so can do dotnet run where pick target, device or emulator and
+                            app output streams there, dotnet test allows you to run tests in an app on the device and see results plus dotnet watch
+                            which supports Hot Reload on Android and iOS devices. XAML incremental Hot Reload allows you to edit XAML and keep your
+                            place in the app when developing in Visual Studio and Visual Studio Code, so it only reloads part of the application that
+                            has been updated. .NET MAUI inspector allows you to see your running application for full visual tree or can record replay
+                            and assert UI flows where Copilot can drive the same session through MCP tools.
+                        </p>
+                        <p>
+                            .NET MAUI has MAUI Labs which has a lot of useful stuff, which may graduate to become part of the product with experiments
+                            to try such as MAUI CLI to setup SDKs and emulators for agent development and DevFlow is like PlayWright to inspect,
+                            automate and debug running applications. .NET MAUI Labs also include Essentials.AI for on-device chat and embeddings along
+                            with AI extensions to turn methods into AI tools plus Agent Skills, Comet and Go supporting MVU UI in C# and single-file
+                            prototypes. .NET MAUI labs also include Linux Backend via GTK, WPF backend with over twenty-two controls plus Shell and
+                            Blazor on WPF along with MAUI testing for device tests plus AppProjectRef to consume.apk,.ipa and MSIX in MSBuild.
+                        </p>
+                        <p>
+                            .NET MAUI version is patched for eighteen months where support ends after the next major ships where the .NET 11 release
+                            will be supported until May 2028 as they have different support timelines for .NET MAUI compared to.NET 11 which is two
+                            years for standard-term support releases like .NET 11 and long-term support releases like .NET 10 or when .NET 12 is
+                            released.
+                        </p>
+                        <h3>What's New in the MCP C# SDK - Stephen Halter</h3>
+                        <p>
+                            Model Context Protocol or MCP has gained widespread adoption after being created and popularised by Anthropic to become
+                            the standard way AI agents interact with applications and external systems. C# MCP SDK can be used to create an MCP server
+                            that can be local communicating through standard I/O or remote servers that communicate over HTTP. When using MCP servers a
+                            model can select a tool and display a prompt for permission, then once approved the tool executes and can even display an
+                            embedded UI using MCP apps, previously known as MCP UI which allows tools to return interactive user experiences rather
+                            than plain text responses. The MCP server can register tools that perform actions, prompts that provide reusable
+                            instructions or resources that expose data that can be accessed by the client.
+                        </p>
+                        <p>
+                            C# MCP SDK now defaults to stateless operation which eliminates reliance on sticky sessions and improves reliability and
+                            enables easier scaling as requests can be processed by different server instances without maintaining server-side
+                            conversational state. C# MCP SDK can not only be used to create MCP servers but can be used to build MCP clients which can
+                            discover available tools from server and expose them to an AI model which can then device when and how to call them.
+                            Clients using the AI can choose the appropriate tool and interact with the server to generate a customised display
+                            providing a structured bridge between large language models and application functionality.
+                        </p>
+                        <p>
+                            MCP Inspector is a tool that rather than relying on an AI client to interact with an MCP server, developers can connect
+                            directly using the inspector to manually execute tools, examine resources and inspect application responses. MCP Inspector
+                            also exposes the underlying JSON-RPC traffic which allows developers to view the exact protocol messages exchanged between
+                            clients and servers, this complexity is normally abstracted away with the C# MCP, SDK but this tooling makes it easy to
+                            understand what is happening behind the scenes.
+                        </p>
+                        <p>
+                            Model Context Protocol is the USB of AI, just as USB standardised communication between computers and peripherals, MCP
+                            standardises the interaction between ASI hosts and external tools and this standardisation reduces the need for specific
+                            integrations and creates a common ecosystem across products. APIs and HTTP do exist but the value of MCP is not to replace
+                            those technologies but to create a universal convention that AI systems can use consistently with tools that execute
+                            functions, resources expose content like a file system and prompts provide reusable parameterised instructions.
+                        </p>
+                        <p>
+                            C# MCP SDK is organised into multiple packages with remote servers using the ASP.NET Core package which integrates
+                            naturally with ASP.NET Core routing and hosting infrastructure making remove MCP services straightforward to implement.
+                            There is also the more general Model Context Protocol package that sits at a lower-level providing maximum control and
+                            minimal dependencies for advanced scenarios. MCP extension proposals allow capabilities to evolve without forcing all
+                            implementations to adopt every feature and allows developers to choose the extensions relevant to their needs.
+                        </p>
+                        <p>
+                            Model Context Protocol is now governed under the Agentic AI Foundation after being transferred from Anthropic through the
+                            Linux Foundation while Microsoft helps maintain the C# SDK and other companies contribute to SDKs for different languages.
+                            C# MCP SDK is a Tier-1 implementation supporting all required parts of the protocol specification and provides broad
+                            extension support to ensure that C# developers have access to the latest MCP capabilities. Support for MCP is growing
+                            rapidly across tools and platforms such as Visual Studio Code already supporting MCP apps and new extensions are emerging
+                            such as remotely accessible skills.
+                        </p>
+                        <p>
+                            C# MCP SDK allows developers to write methods decorated with attributes that help AI systems understand how and when tool
+                            parameters should be applied, then the framework discovers them automatically where parameters can be supplied through
+                            dependency injection or via MCP requests. Beyond higher-level APIs the SDK also offers lower-level abstractions where
+                            developers can create tools manually, build tool collections, manage prompts or resources directly and when needed interact
+                            with protocol operations explicitly.
+                        </p>
+                        <p>
+                            .NET 11 allows developers to create MCP servers to be created more easily with project templates provided out of the box
+                            and elicitation allows an MCP server to request information directly from a user rather than replying on AI model to invent
+                            or infer values which creates more reliable workflows when decisions require explicit human input. The server defines a
+                            structured schema describing the required inputs, these can be enumerations, numeric ranges and validation rules enabling
+                            rich forms of interactions between MCP systems and users. C# MCP SDK includes compatibility layers so if a newer
+                            implementation communicates with older MCP clients the SDK translate patterns such as elicitation into older
+                            server-to-client request behaviours to preserve interoperability.
+                        </p>
+                        <p>
+                            Security in Model Context Protocol is important, standard authentication mechanisms are provided with the C# MCP SDK which
+                            allow developers to protect servers in familiar ways such as clients being directed through sign-in flows when access is
+                            required and this authentication model means that developers don't need to hand secrets directly to AI agents and tool
+                            handlers receive authenticated user identities through familiar ASP.NET mechanisms making role-based access control
+                            straightforward.
+                        </p>
+                        <h3>Building Great Windows Apps with WinUI & Agents - Morten Nielsen & Niels Laute</h3>
+                        <p>
+                            WinUI is the modern UI framework from Windows for developing rich and beautiful native Windows experiences with a rich set
+                            of controls and Fluent Design that fit in with Windows 11 that can be built in C# or C++ with XAML used to define the User
+                            Interface and is designed for modern hardware for fast fluid experiences with input including ink, mouse and keyboard.
+                            Windows App SDK allows developers to access modern Windows APIs and integrate deeply into Windows and even leverage
+                            on-device AI with experimental and stable releases shipping monthly as it evolves independently from Windows. Thousands of
+                            apps are developed using WinUI as well as Microsoft within Windows such as Paint, Notepad and Photos plus Widgets and
+                            recently launched Windows Search and new Run Dialog with a focus on quality and user experience to provide a quality and
+                            performant UI framework with a great user and developer experience. WinUI has a lot of new features, solving a lot of small
+                            paper cuts that community has been asking for. WinUI is now open source and GitHub is now the source of truth but will be
+                            accepting community contributions soon, there are also new WinUI controls such as Chart, TableView plus Pen and Ink Support
+                            along with wanting to make UI as fast and responsive as possible with performance improvements along with improvements to
+                            fundamentals with new windowing APIs, GameInput support, ThemeResources in code and AML compiler along with improvements to
+                            developer experience with dotnet new templates.
+                        </p>
+                        <p>
+                            WinApp CLI and Windows agent skills for modern tooling to make building Windows apps easier and faster. WinApp CLI to
+                            create, build run, debug, inspect or package your app from the command line providing an easier way to get started in
+                            modern Windows app development. WinApp Visual Studio Code extension allows integrated debugging and UI inspection for WinUI
+                            apps and are continuing to invest in Visual Studio with improved project templates and experimental XAML previewer for
+                            faster UI development. WinUI is ready for agents and agentic development with WinApp CLI which gives agents the hands they
+                            need to run an app, see the UI as well as inspect, debug and package applications plus with Windows Sandbox support this
+                            can happen in the background along with the WinUI plugin which gives agents Windows knowledge with the dedicated winui-dev
+                            agent and collection of WinUI skills grounded in the right documentation and source of truth for agents to get their
+                            knowledge from. Installing the required tools includes the WinUI templates, WinApp CLI and the WinUI agent plugin with
+                            skills which will help agents be more efficient when building Windows applications.
+                        </p>
+                        <p>
+                            WinUI also features DevTools when running WinUI applications where can switch between dark mode and light mode as well as
+                            browse the XAML hierarchy and save any comments to add things what to tweak and reminders of things to do or get the agent
+                            to resolve any comments and when developing with agents can take advantage of skills to make sure those are used when
+                            agents are working with WinUI to know how to work with it to help build higher quality applications, which can take
+                            advantage of features from Windows App SDK. Agents can also help diagnose performance issues on how things can be more
+                            efficient such as offloading tasks or see what the most expensive UI elements are rendering along with anything else needed
+                            to help find opportunities for improvement to performance.
+                        </p>
+                        <p>
+                            Visual Studio also has access to the same templates which includes the WinUI Unit Test app which has improvements to be
+                            able to use the new test runner. Visual Studio also has a demo preview where you can see a designer for the application
+                            including being able to switch between light and dark mode and are looking for feedback on this component. WinUI is built
+                            in the open now on GitHub with experimental and stable released each month and WinUI feels like modern .NET plus WinUI is
+                            ready for agents along with an updated WinUI gallery which is updated with the latest experimental SDK.
+                        </p>
+                    </article>
+                </div>
+                <!-- /Article -->
+            </section>
+            <!-- /Section -->     
+        </main>
+        <!-- /Main -->
+        <!-- Footer -->
+        <footer class="footer mt-auto">
+            <div class="circles"></div>  
+            <nav class="navbar bottom navbar-light p-2 bg-articles">
+                <a href="../../"><img src="../../images/footer.svg" alt="RoguePlanetoid" height="30px"></a>
+                
+            </nav>
+        </footer>
+        <!-- /Footer -->
+        <!-- Scripts -->
+        <script src="../../bootstrap/js/bootstrap.bundle.min.js"></script>
+        <!-- /Scripts-->
+    </body>
+</html>
